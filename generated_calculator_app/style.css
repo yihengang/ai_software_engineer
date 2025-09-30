@@ -1,0 +1,222 @@
+/*
+    Modern Calculator Styles with Light/Dark Theme Support
+    ---------------------------------------------------
+    This stylesheet defines CSS custom properties (variables) for a light theme
+    and a dark theme. The <body> element can receive the class "dark-theme"
+    (toggled by JavaScript) to switch to the dark palette.
+*/
+
+/* --------------------------------------------------- */
+/* 1. Theme variables – default (light) theme */
+/* --------------------------------------------------- */
+:root {
+    /* Core palette */
+    --bg-color: #f5f5f5;            /* Page / calculator background */
+    --display-bg: #e0e0e0;          /* Display background */
+    --display-color: #212121;      /* Display text color */
+
+    /* Button base */
+    --btn-bg: #ffffff;             /* Normal button background */
+    --btn-color: #212121;          /* Normal button text */
+    --btn-hover: #e0e0e0;          /* Normal button hover */
+
+    /* Operator buttons */
+    --btn-operator-bg: #ff9500;
+    --btn-operator-hover: #e08a00;
+    --btn-operator-color: #ffffff;
+
+    /* Equal button */
+    --btn-equal-bg: #34c759;
+    --btn-equal-hover: #28a745;
+    --btn-equal-color: #ffffff;
+
+    /* Clear button */
+    --btn-clear-bg: #ff3b30;
+    --btn-clear-hover: #e02e24;
+    --btn-clear-color: #ffffff;
+
+    /* Delete button (same colour as operator for consistency) */
+    --btn-delete-bg: #ff9500;
+    --btn-delete-hover: #e08a00;
+    --btn-delete-color: #ffffff;
+
+    /* Theme‑toggle button */
+    --btn-theme-bg: #8e8e93;
+    --btn-theme-hover: #6e6e73;
+    --btn-theme-color: #ffffff;
+}
+
+/* --------------------------------------------------- */
+/* 2. Dark theme overrides */
+/* --------------------------------------------------- */
+.dark-theme {
+    --bg-color: #1e1e1e;
+    --display-bg: #2c2c2c;
+    --display-color: #f5f5f5;
+
+    --btn-bg: #2c2c2c;
+    --btn-color: #f5f5f5;
+    --btn-hover: #3a3a3a;
+
+    --btn-operator-bg: #ff9f0a;
+    --btn-operator-hover: #d68b08;
+    --btn-operator-color: #ffffff;
+
+    --btn-equal-bg: #30d158;
+    --btn-equal-hover: #28b44c;
+    --btn-equal-color: #ffffff;
+
+    --btn-clear-bg: #ff453a;
+    --btn-clear-hover: #d73c34;
+    --btn-clear-color: #ffffff;
+
+    --btn-delete-bg: #ff9f0a;
+    --btn-delete-hover: #d68b08;
+    --btn-delete-color: #ffffff;
+
+    --btn-theme-bg: #5e5e5e;
+    --btn-theme-hover: #4a4a4a;
+    --btn-theme-color: #ffffff;
+}
+
+/* --------------------------------------------------- */
+/* 3. Global layout & calculator container */
+/* --------------------------------------------------- */
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.calculator {
+    background-color: var(--bg-color);
+    max-width: 400px;
+    width: 100%;
+    margin: auto;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* --------------------------------------------------- */
+/* 4. Display */
+/* --------------------------------------------------- */
+.display {
+    background-color: var(--display-bg);
+    color: var(--display-color);
+    font-size: 2.2rem;
+    text-align: right;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    overflow-x: auto;
+    word-break: keep-all;
+}
+
+/* --------------------------------------------------- */
+/* 5. Buttons grid */
+/* --------------------------------------------------- */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+}
+
+/* --------------------------------------------------- */
+/* 6. Base button style */
+/* --------------------------------------------------- */
+.btn {
+    font-size: 1.25rem;
+    font-weight: 500;
+    padding: 0.75rem;
+    border: none;
+    border-radius: 0.5rem;
+    background: var(--btn-bg);
+    color: var(--btn-color);
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.1s ease;
+    outline: none;
+}
+
+.btn:hover,
+.btn:focus {
+    background: var(--btn-hover);
+    transform: scale(1.05);
+}
+
+/* --------------------------------------------------- */
+/* 7. Specific button variations */
+/* --------------------------------------------------- */
+.btn-operator {
+    background: var(--btn-operator-bg);
+    color: var(--btn-operator-color);
+}
+
+.btn-operator:hover,
+.btn-operator:focus {
+    background: var(--btn-operator-hover);
+}
+
+.btn-equal {
+    background: var(--btn-equal-bg);
+    color: var(--btn-equal-color);
+    grid-column: span 2; /* make it a bit larger */
+}
+
+.btn-equal:hover,
+.btn-equal:focus {
+    background: var(--btn-equal-hover);
+}
+
+.btn-clear {
+    background: var(--btn-clear-bg);
+    color: var(--btn-clear-color);
+}
+
+.btn-clear:hover,
+.btn-clear:focus {
+    background: var(--btn-clear-hover);
+}
+
+.btn-delete {
+    background: var(--btn-delete-bg);
+    color: var(--btn-delete-color);
+}
+
+.btn-delete:hover,
+.btn-delete:focus {
+    background: var(--btn-delete-hover);
+}
+
+.btn-theme {
+    background: var(--btn-theme-bg);
+    color: var(--btn-theme-color);
+}
+
+.btn-theme:hover,
+.btn-theme:focus {
+    background: var(--btn-theme-hover);
+}
+
+/* --------------------------------------------------- */
+/* 8. Responsive adjustments for small screens */
+/* --------------------------------------------------- */
+@media (max-width: 480px) {
+    .calculator {
+        padding: 1rem;
+    }
+    .display {
+        font-size: 1.8rem;
+        padding: 0.6rem 0.8rem;
+    }
+    .btn {
+        font-size: 1.1rem;
+        padding: 0.6rem;
+    }
+}

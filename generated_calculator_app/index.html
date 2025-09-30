@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ModernCalculator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="calculator">
+        <!-- Display shows the current expression or result -->
+        <div class="display" id="calc-display">0</div>
+        <!-- Buttons container -->
+        <div class="buttons">
+            <!-- Row 1: Clear, Delete, Divide, Multiply -->
+            <button class="btn btn-clear" data-key="c">C</button>
+            <button class="btn btn-delete" data-key="Backspace">←</button>
+            <button class="btn btn-operator" data-key="/">/</button>
+            <button class="btn btn-operator" data-key="*">*</button>
+
+            <!-- Row 2: 7 8 9 - -->
+            <button class="btn btn-number" data-key="7">7</button>
+            <button class="btn btn-number" data-key="8">8</button>
+            <button class="btn btn-number" data-key="9">9</button>
+            <button class="btn btn-operator" data-key="-">-</button>
+
+            <!-- Row 3: 4 5 6 + -->
+            <button class="btn btn-number" data-key="4">4</button>
+            <button class="btn btn-number" data-key="5">5</button>
+            <button class="btn btn-number" data-key="6">6</button>
+            <button class="btn btn-operator" data-key="+">+</button>
+
+            <!-- Row 4: 1 2 3 = -->
+            <button class="btn btn-number" data-key="1">1</button>
+            <button class="btn btn-number" data-key="2">2</button>
+            <button class="btn btn-number" data-key="3">3</button>
+            <button class="btn btn-equal" data-key="Enter">=</button>
+
+            <!-- Row 5: 0 . Theme -->
+            <button class="btn btn-number" data-key="0">0</button>
+            <button class="btn btn-number" data-key=".">.</button>
+            <button class="btn btn-theme" data-key="t">🌓</button>
+        </div>
+    </div>
+</body>
+</html>
